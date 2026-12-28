@@ -1,11 +1,11 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "wostore",
   "main": ".open-next/worker.js",
-  "compatibility_date": "2026-08-01",
+  "upload_source_maps": true,
+  "compatibility_date": "2026-12-28",
   "compatibility_flags": [
-    "nodejs_compat",
-    "global_fetch_strictly_public"
+    "nodejs_compat"
   ],
   "assets": {
     "directory": ".open-next/assets",
