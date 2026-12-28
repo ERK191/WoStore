@@ -1,91 +1,55 @@
 # WoStore
 
-WoStore is a full-stack, GitHub-powered directory for discovering open-source applications and downloading official release assets.
+A curated open-source app directory. WoStore builds a static website and downloads live project metadata and official release assets from GitHub during each deployment.
 
-## Stack
+## Tech
 
-- Next.js 15 App Router + React 19 + TypeScript
-- Tailwind CSS
-- Server-side GitHub REST API integration (`/api/apps`)
-- Static curated catalog in `repos.json`; live metadata, stars, README screenshots and latest release assets are fetched on the server
-- Next.js data cache + CDN stale-while-revalidate headers
+- Next.js App Router, React, TypeScript and Tailwind CSS
+- Static export for GitHub Pages
+- Catalog generated at build time from GitHub's REST API
+- Downloads link directly to upstream GitHub release assets
 
-## Requirements
-
-- Node.js 20.9+
-- npm
-- A GitHub token is optional, but recommended. Unauthenticated GitHub API requests have a low rate limit.
-
-## Run locally
+## Local development
 
 ```bash
-git clone https://github.com/ERK191/WoStore.git
-cd WoStore
 npm install
-cp .env.example .env.local
-# Add GITHUB_TOKEN to .env.local (optional but recommended)
 npm run dev
 ```
 
-Open http://localhost:3000.
+For a production build, run `npm run build`. This first generates `public/apps.json` from the catalog and then exports the static site to `out/`.
 
-## Environment variables
+## Add apps
 
-| Variable | Required | Description |
-|---|---|---|
-| `GITHUB_TOKEN` | No | Server-only GitHub token. Use least privilege; public repository read access is sufficient. Never prefix this with `NEXT_PUBLIC_`. |
-| `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL used for metadata. |
+Edit `repos.json`. The GitHub Actions workflow rebuilds the catalog whenever changes are pushed to `main`.
 
-## API
+## GitHub Pages deployment
 
-`GET /api/apps`
+The workflow at `.github/workflows/pages.yml` builds and deploys WoStore on every push to `main`.
 
-Returns `{ apps, updatedAt }`. Each app includes GitHub stars/forks, description, topics, license, README image URLs, latest release tag, release page and supported binary assets (`.apk`, `.exe`, `.msi`, `.dmg`, `.pkg`, `.AppImage`, `.deb`, `.rpm`, `.tar.gz`).
+In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The first deployment will then publish the site.
 
-GitHub calls are made only on the server. The route caches responses for 15 minutes. A project with no published GitHub release remains listed, with an empty assets array.
+## Custom domain: wostore.com
 
-## Add or edit apps
+The repository includes `public/CNAME`, which places the custom domain in the published site. You must own/register `wostore.com` and configure DNS at its registrar.
 
-Edit `repos.json`. Each entry has:
+For the apex domain, configure these A records at the registrar (remove conflicting A records):
+- `185.199.108.153`
+- `185.199.109.153`
+- `185.199.110.153`
+- `185.199.111.153`
 
-```json
-{
-  "id": "project-id",
-  "repo": "owner/repository",
-  "name": "Display Name",
-  "tagline": "Short description",
-  "category": "Productivity",
-  "featured": true
-}
-```
+Optionally configure IPv6 AAAA records:
+- `2606:50c0:8000::153`
+- `2606:50c0:8001::153`
+- `2606:50c0:8002::153`
+- `2606:50c0:8003::153`
 
-## Deploy
+For `www.wostore.com`, add a CNAME record pointing to `ERK191.github.io`. Then in **Settings → Pages → Custom domain**, enter `wostore.com` and save. Enable **Enforce HTTPS** after GitHub verifies the DNS and provisions its certificate.
 
-1. Push this repository to GitHub.
-2. Import `ERK191/WoStore` into Vercel (or another Next.js host).
-3. Add `GITHUB_TOKEN` and `NEXT_PUBLIC_SITE_URL=https://wostore.com` in deployment environment variables.
-4. Deploy.
+DNS changes and certificate issuance can take time. Do not add these records unless you control the domain's DNS.
 
-## Connect `wostore.com`
+## Important behavior
 
-You must own or register `wostore.com` separately; this code does not purchase a domain. In Vercel, open the project **Settings → Domains**, add `wostore.com` (and optionally `www.wostore.com`), then follow the exact DNS records Vercel provides at your domain registrar. Set `NEXT_PUBLIC_SITE_URL` to `https://wostore.com` and redeploy. DNS propagation and TLS certificate provisioning can take time.
+Because GitHub Pages is static hosting, the app catalog is refreshed at build/deploy time, not by a live server API request on every visitor page load. Push a change or manually run the Pages workflow to refresh the snapshot. No GitHub token is required for public repos, though the built-in Actions token is supplied to the build for rate-limit headroom.
 
-## Production checklist
-
-- [ ] Set a GitHub token in the hosting provider's secret environment variables.
-- [ ] Confirm the catalog projects and their release assets are appropriate to distribute/link.
-- [ ] Register the domain and configure DNS at the host.
-- [ ] Add monitoring and analytics only with an appropriate privacy notice.
-- [ ] Review upstream licenses and verify downloads before installing.
-
-## Notes and limitations
-
-- WoStore links directly to files hosted by the upstream GitHub project; it does not mirror, repackage, sign, or independently verify binaries.
-- GitHub's "latest release" endpoint excludes projects that do not publish GitHub Releases (for example, some projects use other distribution channels).
-- README image extraction is best-effort and supports Markdown image links. Some projects store screenshots in HTML, wiki pages, or external sites and will not be detected.
-- Platform detection is a convenience based on the browser user agent. Users can choose any listed release asset; not every project publishes every platform.
-- This is a strong production-oriented starter, but before a public launch you should add automated tests, security/dependency scanning, error monitoring, and a review process for catalog submissions.
-
-## License
-
-Choose and add a license before publishing if you want others to reuse this code.
+WoStore links to upstream downloads and does not mirror, repackage, or independently verify binaries.
