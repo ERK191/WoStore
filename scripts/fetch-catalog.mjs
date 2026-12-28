@@ -29,7 +29,24 @@ function extractImages(markdown, owner, repo, branch) {
   return [...new Set(found.map(url => url.startsWith("http") ? url : `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${url.replace(/^\.\//, "")}`)
     .filter(url => /\.(png|jpe?g|webp|gif)(\?|$)/i.test(url) || /user-images\.githubusercontent\.com|github\.com\/.*\/assets\//i.test(url)))].slice(0, 6);
 }
-const apps = await Promise.all(entries.map(async entry => {
+const previousCatalog = await readFile(new URL("../public/apps.json", import.meta.url), "utf8")
+  .then(raw => JSON.parse(raw).apps ?? [])
+  .catch(() => []);
+const previousById = new Map(previousCatalog.map(app => [app.id, app]));
+
+async function mapLimit(items, limit, mapper) {
+  const results = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: limit }, async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await mapper(items[index]);
+    }
+  }));
+  return results;
+}
+
+const apps = await mapLimit(entries, 3, async entry => {
   try {
     const [repo, release] = await Promise.all([
       request(`https://api.github.com/repos/${entry.repo}`),
@@ -58,10 +75,15 @@ const apps = await Promise.all(entries.map(async entry => {
       assets, featured: Boolean(entry.featured)
     };
   } catch (error) {
+    const cached = previousById.get(entry.id);
+    if (cached?.assets?.some(asset => asset.downloadUrl)) {
+      console.warn(`Keeping cached direct downloads for ${entry.name} after catalog API error:`, error.message);
+      return cached;
+    }
     console.error(`Skipping ${entry.repo}:`, error.message);
     return null;
   }
-}));
+});
 await mkdir(new URL("../public/", import.meta.url), { recursive: true });
 await writeFile(new URL("../public/apps.json", import.meta.url), JSON.stringify({ apps: apps.filter(Boolean), updatedAt: new Date().toISOString() }, null, 2));
 console.log(`Generated catalog with ${apps.filter(Boolean).length}/${entries.length} apps.`);
