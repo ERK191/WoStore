@@ -1,0 +1,10 @@
+[
+  {"id":"localsend","repo":"localsend/localsend","name":"LocalSend","tagline":"Share files across devices on your local network.","category":"Productivity","featured":true},
+  {"id":"rustdesk","repo":"rustdesk/rustdesk","name":"RustDesk","tagline":"Open-source remote desktop software.","category":"Utilities","featured":true},
+  {"id":"yt-dlp","repo":"yt-dlp/yt-dlp","name":"yt-dlp","tagline":"A feature-rich command-line media downloader.","category":"Media","featured":true},
+  {"id":"godot","repo":"godotengine/godot","name":"Godot Engine","tagline":"Free and open-source game engine.","category":"Development","featured":true},
+  {"id":"obsidian","repo":"obsidianmd/obsidian-releases","name":"Obsidian","tagline":"A powerful knowledge base that works on local Markdown files.","category":"Productivity","featured":true},
+  {"id":"blender","repo":"blender/blender","name":"Blender","tagline":"Free and open-source 3D creation suite.","category":"Design","featured":false},
+  {"id":"krita","repo":"KDE/krita","name":"Krita","tagline":"Digital painting application.","category":"Design","featured":false},
+  {"id":"7zip","repo":"ip7z/7zip","name":"7-Zip","tagline":"File archiver with a high compression ratio.","category":"Utilities","featured":false}
+]
