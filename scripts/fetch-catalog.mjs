@@ -37,9 +37,15 @@ const apps = await Promise.all(entries.map(async entry => {
     ]);
     const readme = await fetch(`https://raw.githubusercontent.com/${entry.repo}/${repo.default_branch}/README.md`).then(r => r.ok ? r.text() : "").catch(() => "");
     const [owner, name] = entry.repo.split("/");
-    const assets = (release?.assets ?? []).filter(a => isDownloadAsset(a.name)).map(a => ({
+    const assets = (release?.assets ?? []).filter(a => isDownloadAsset(a.name) && a.browser_download_url).map(a => ({
       name: a.name, size: a.size, downloadUrl: a.browser_download_url, contentType: a.content_type, platform: platformFor(a.name)
     }));
+    // A catalog entry is only useful here when it has a real publisher-hosted file.
+    // Never replace a missing file with a release page or app-store listing.
+    if (assets.length === 0) {
+      console.log(`Skipping ${entry.name}: no direct installer files in the latest release.`);
+      return null;
+    }
     return {
       id: entry.id, name: entry.name, repo: entry.repo, tagline: entry.tagline,
       description: repo.description ?? entry.tagline, category: entry.category,
