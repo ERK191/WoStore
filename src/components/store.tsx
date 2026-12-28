@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, Star, Download, Github, X, ExternalLink, Sparkles, ShieldCheck } from "lucide-react";
 import type { App } from "@/lib/types";
 
-const categories = ["All apps", "Productivity", "Utilities", "Media", "Development", "Design"];
+const categories = ["All apps", "Productivity", "Utilities", "Media", "Development", "Design", "Communication", "Photos", "Security"];
 const fmt = (n: number) => Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
 const size = (n: number) => n >= 1e9 ? `${(n/1e9).toFixed(1)} GB` : n >= 1e6 ? `${(n/1e6).toFixed(1)} MB` : `${Math.round(n/1024)} KB`;
 function platformGuess() {
@@ -67,6 +67,30 @@ export default function Store() {
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-soft">
           <div className="mb-5 flex items-center justify-between"><span className="font-bold">Why WoStore?</span><span className="rounded-full bg-white px-3 py-1 text-xs text-slate-500">Built for discovery</span></div>
           {[["Official releases","Downloads link directly to project maintainers."],["Live project stats","See GitHub stars and recent release versions."],["No repackaging","WoStore points to upstream assets."]].map(([title,desc])=><div key={title} className="flex gap-3 border-t border-slate-200 py-4"><span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-blue-600"><ShieldCheck size={17}/></span><div><p className="text-sm font-semibold">{title}</p><p className="mt-1 text-sm text-slate-500">{desc}</p></div></div>)}
+        </div>
+      </div>
+    </section>
+    <section className="border-y border-slate-200 bg-slate-50">
+      <div className="mx-auto max-w-7xl px-5 py-10">
+        <div className="mb-6">
+          <p className="text-sm font-semibold text-blue-600">MORE PLACES TO DISCOVER</p>
+          <h2 className="mt-2 text-2xl font-black tracking-tight">Explore official app stores</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">Search the official catalogs directly. These links open the stores themselves; WoStore does not copy or host their apps.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { name: "Google Play", detail: "Android apps and games", href: `https://play.google.com/store/search?q=${encodeURIComponent(query || "apps")}&c=apps` },
+            { name: "Apple App Store", detail: "iPhone, iPad and Mac apps", href: `https://apps.apple.com/us/search?term=${encodeURIComponent(query || "apps")}` },
+            { name: "F-Droid", detail: "Free and open-source Android apps", href: `https://search.f-droid.org/?q=${encodeURIComponent(query || "apps")}` },
+            { name: "Microsoft Store", detail: "Windows apps and games", href: `https://apps.microsoft.com/search?query=${encodeURIComponent(query || "apps")}` },
+            { name: "Flathub", detail: "Linux desktop applications", href: `https://flathub.org/apps/search?q=${encodeURIComponent(query || "apps")}` },
+            { name: "Steam", detail: "PC games and software", href: `https://store.steampowered.com/search/?term=${encodeURIComponent(query || "apps")}` },
+            { name: "Snap Store", detail: "Linux apps and tools", href: `https://snapcraft.io/store?q=${encodeURIComponent(query || "apps")}` }
+          ].map(store => <a key={store.name} href={store.href} target="_blank" rel="noreferrer" className="group rounded-2xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-soft">
+            <div className="flex items-center justify-between gap-3"><h3 className="font-bold">{store.name}</h3><ExternalLink size={16} className="text-slate-300 group-hover:text-blue-600"/></div>
+            <p className="mt-1 text-sm text-slate-500">{store.detail}</p>
+            <p className="mt-3 text-xs font-semibold text-blue-700">Search {query.trim() ? `“${query.trim()}”` : "catalog"} ↗</p>
+          </a>)}
         </div>
       </div>
     </section>
