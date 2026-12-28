@@ -26,7 +26,7 @@ export default function Store() {
   const [error, setError] = useState("");
   useEffect(() => {
     setPlatform(platformGuess());
-    fetch("/api/apps").then(r => { if (!r.ok) throw new Error("Catalog request failed"); return r.json(); })
+    fetch("./apps.json").then(r => { if (!r.ok) throw new Error("Catalog request failed"); return r.json(); })
       .then(data => setApps(data.apps ?? [])).catch(() => setError("The catalog could not be loaded. Please refresh in a moment."))
       .finally(() => setLoading(false));
   }, []);
