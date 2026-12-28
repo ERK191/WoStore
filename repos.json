@@ -1,10 +1,194 @@
 [
-  {"id":"localsend","repo":"localsend/localsend","name":"LocalSend","tagline":"Share files across devices on your local network.","category":"Productivity","featured":true},
-  {"id":"rustdesk","repo":"rustdesk/rustdesk","name":"RustDesk","tagline":"Open-source remote desktop software.","category":"Utilities","featured":true},
-  {"id":"yt-dlp","repo":"yt-dlp/yt-dlp","name":"yt-dlp","tagline":"A feature-rich command-line media downloader.","category":"Media","featured":true},
-  {"id":"godot","repo":"godotengine/godot","name":"Godot Engine","tagline":"Free and open-source game engine.","category":"Development","featured":true},
-  {"id":"obsidian","repo":"obsidianmd/obsidian-releases","name":"Obsidian","tagline":"A powerful knowledge base that works on local Markdown files.","category":"Productivity","featured":true},
-  {"id":"blender","repo":"blender/blender","name":"Blender","tagline":"Free and open-source 3D creation suite.","category":"Design","featured":false},
-  {"id":"krita","repo":"KDE/krita","name":"Krita","tagline":"Digital painting application.","category":"Design","featured":false},
-  {"id":"7zip","repo":"ip7z/7zip","name":"7-Zip","tagline":"File archiver with a high compression ratio.","category":"Utilities","featured":false}
+  {
+    "id": "localsend",
+    "repo": "localsend/localsend",
+    "name": "LocalSend",
+    "tagline": "Share files across devices on your local network.",
+    "category": "Productivity",
+    "featured": true
+  },
+  {
+    "id": "rustdesk",
+    "repo": "rustdesk/rustdesk",
+    "name": "RustDesk",
+    "tagline": "Open-source remote desktop software.",
+    "category": "Utilities",
+    "featured": true
+  },
+  {
+    "id": "yt-dlp",
+    "repo": "yt-dlp/yt-dlp",
+    "name": "yt-dlp",
+    "tagline": "A feature-rich command-line media downloader.",
+    "category": "Media",
+    "featured": true
+  },
+  {
+    "id": "godot",
+    "repo": "godotengine/godot",
+    "name": "Godot Engine",
+    "tagline": "Free and open-source game engine.",
+    "category": "Development",
+    "featured": true
+  },
+  {
+    "id": "obsidian",
+    "repo": "obsidianmd/obsidian-releases",
+    "name": "Obsidian",
+    "tagline": "A powerful knowledge base that works on local Markdown files.",
+    "category": "Productivity",
+    "featured": true
+  },
+  {
+    "id": "blender",
+    "repo": "blender/blender",
+    "name": "Blender",
+    "tagline": "Free and open-source 3D creation suite.",
+    "category": "Design",
+    "featured": false
+  },
+  {
+    "id": "krita",
+    "repo": "KDE/krita",
+    "name": "Krita",
+    "tagline": "Digital painting application.",
+    "category": "Design",
+    "featured": false
+  },
+  {
+    "id": "7zip",
+    "repo": "ip7z/7zip",
+    "name": "7-Zip",
+    "tagline": "File archiver with a high compression ratio.",
+    "category": "Utilities",
+    "featured": false
+  },
+  {
+    "id": "signal-android",
+    "repo": "signalapp/Signal-Android",
+    "name": "Signal",
+    "tagline": "Private messaging for Android.",
+    "category": "Communication",
+    "featured": true
+  },
+  {
+    "id": "vlc-android",
+    "repo": "videolan/vlc-android",
+    "name": "VLC for Android",
+    "tagline": "Play media files on Android and Android TV.",
+    "category": "Media",
+    "featured": false
+  },
+  {
+    "id": "obs-studio",
+    "repo": "obsproject/obs-studio",
+    "name": "OBS Studio",
+    "tagline": "Record your screen and livestream.",
+    "category": "Media",
+    "featured": true
+  },
+  {
+    "id": "audacity",
+    "repo": "audacity/audacity",
+    "name": "Audacity",
+    "tagline": "Free audio recording and editing.",
+    "category": "Media",
+    "featured": false
+  },
+  {
+    "id": "telegram-desktop",
+    "repo": "telegramdesktop/tdesktop",
+    "name": "Telegram Desktop",
+    "tagline": "Telegram messaging for desktop.",
+    "category": "Communication",
+    "featured": false
+  },
+  {
+    "id": "element-android",
+    "repo": "element-hq/element-android",
+    "name": "Element",
+    "tagline": "Matrix-based secure collaboration and messaging.",
+    "category": "Communication",
+    "featured": false
+  },
+  {
+    "id": "fossify-gallery",
+    "repo": "FossifyOrg/Gallery",
+    "name": "Fossify Gallery",
+    "tagline": "A privacy-friendly photo and video gallery.",
+    "category": "Photos",
+    "featured": false
+  },
+  {
+    "id": "fossify-file-manager",
+    "repo": "FossifyOrg/File-Manager",
+    "name": "Fossify File Manager",
+    "tagline": "Manage files with a privacy-friendly Android app.",
+    "category": "Utilities",
+    "featured": false
+  },
+  {
+    "id": "nextcloud-android",
+    "repo": "nextcloud/android",
+    "name": "Nextcloud",
+    "tagline": "Access and sync files with your Nextcloud server.",
+    "category": "Productivity",
+    "featured": false
+  },
+  {
+    "id": "bitwarden-android",
+    "repo": "bitwarden/android",
+    "name": "Bitwarden",
+    "tagline": "Open-source password manager apps.",
+    "category": "Security",
+    "featured": false
+  },
+  {
+    "id": "qbittorrent",
+    "repo": "qBittorrent/qBittorrent",
+    "name": "qBittorrent",
+    "tagline": "Open-source BitTorrent client.",
+    "category": "Utilities",
+    "featured": false
+  },
+  {
+    "id": "jellyfin-android",
+    "repo": "jellyfin/jellyfin-android",
+    "name": "Jellyfin",
+    "tagline": "Enjoy your personal media library on Android.",
+    "category": "Media",
+    "featured": false
+  },
+  {
+    "id": "syncthing-android",
+    "repo": "syncthing/syncthing-android",
+    "name": "Syncthing",
+    "tagline": "Synchronize files between your devices.",
+    "category": "Productivity",
+    "featured": false
+  },
+  {
+    "id": "kdenlive",
+    "repo": "KDE/kdenlive",
+    "name": "Kdenlive",
+    "tagline": "Free and open-source video editor.",
+    "category": "Media",
+    "featured": false
+  },
+  {
+    "id": "handbrake",
+    "repo": "HandBrake/HandBrake",
+    "name": "HandBrake",
+    "tagline": "Convert video files between formats.",
+    "category": "Media",
+    "featured": false
+  },
+  {
+    "id": "mpv",
+    "repo": "mpv-player/mpv",
+    "name": "mpv",
+    "tagline": "A powerful open-source media player.",
+    "category": "Media",
+    "featured": false
+  }
 ]
