@@ -25,4 +25,4 @@ jobs:
         run: bun install
 
       - name: Build OpenNext Worker
-        run: bunx opennextjs-cloudflare build
+        run: node scripts/fetch-catalog.mjs && bunx opennextjs-cloudflare build
