@@ -60,8 +60,8 @@ export default function Store() {
     <section className="bg-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[1.2fr_.8fr] md:items-center md:py-24">
         <div><div className="mb-5 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700"><Sparkles size={14}/> The open-source app store</div>
-          <h1 className="max-w-2xl text-4xl font-black leading-tight tracking-tight md:text-6xl">Great apps.<br/><span className="text-blue-600">Open source.</span></h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-500">Discover trusted projects and get the latest downloads straight from their official GitHub releases.</p>
+          <h1 className="max-w-2xl text-4xl font-black leading-tight tracking-tight md:text-6xl">Apps ready to<br/><span className="text-blue-600">download.</span></h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-500">Find publisher-provided installers and download the actual files directly from their official release hosts.</p>
           <a href="#catalog" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700">Explore the store <Download size={17}/></a>
         </div>
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-soft">
@@ -70,32 +70,8 @@ export default function Store() {
         </div>
       </div>
     </section>
-    <section className="border-y border-slate-200 bg-slate-50">
-      <div className="mx-auto max-w-7xl px-5 py-10">
-        <div className="mb-6">
-          <p className="text-sm font-semibold text-blue-600">MORE PLACES TO DISCOVER</p>
-          <h2 className="mt-2 text-2xl font-black tracking-tight">Explore official app stores</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">These links search official catalogs. Google Play and Apple App Store manage installation themselves and do not provide universal direct APK or IPA download links.</p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { name: "Google Play", detail: "Android apps and games", href: `https://play.google.com/store/search?q=${encodeURIComponent(query || "apps")}&c=apps` },
-            { name: "Apple App Store", detail: "iPhone, iPad and Mac apps", href: `https://apps.apple.com/us/search?term=${encodeURIComponent(query || "apps")}` },
-            { name: "F-Droid", detail: "Free and open-source Android apps", href: `https://search.f-droid.org/?q=${encodeURIComponent(query || "apps")}` },
-            { name: "Microsoft Store", detail: "Windows apps and games", href: `https://apps.microsoft.com/search?query=${encodeURIComponent(query || "apps")}` },
-            { name: "Flathub", detail: "Linux desktop applications", href: `https://flathub.org/apps/search?q=${encodeURIComponent(query || "apps")}` },
-            { name: "Steam", detail: "PC games and software", href: `https://store.steampowered.com/search/?term=${encodeURIComponent(query || "apps")}` },
-            { name: "Snap Store", detail: "Linux apps and tools", href: `https://snapcraft.io/store?q=${encodeURIComponent(query || "apps")}` }
-          ].map(store => <a key={store.name} href={store.href} target="_blank" rel="noreferrer" className="group rounded-2xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-soft">
-            <div className="flex items-center justify-between gap-3"><h3 className="font-bold">{store.name}</h3><ExternalLink size={16} className="text-slate-300 group-hover:text-blue-600"/></div>
-            <p className="mt-1 text-sm text-slate-500">{store.detail}</p>
-            <p className="mt-3 text-xs font-semibold text-blue-700">Search {query.trim() ? `“${query.trim()}”` : "catalog"} ↗</p>
-          </a>)}
-        </div>
-      </div>
-    </section>
     <section id="catalog" className="mx-auto max-w-7xl px-5 py-12">
-      <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-sm font-semibold text-blue-600">DISCOVER</p><h2 className="mt-2 text-3xl font-black tracking-tight">Explore apps</h2><p className="mt-2 text-slate-500">A curated collection of useful open-source software.</p></div>
+      <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-sm font-semibold text-blue-600">DISCOVER</p><h2 className="mt-2 text-3xl font-black tracking-tight">Explore apps</h2><p className="mt-2 text-slate-500">A growing collection of apps with direct publisher-hosted download files.</p></div>
         <div className="relative w-full md:max-w-sm"><Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search apps or projects..." className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"/></div>
       </div>
       <div className="mb-8 flex flex-wrap gap-2">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} className={`rounded-full px-4 py-2 text-sm font-medium transition ${category===c?"bg-slate-900 text-white":"border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-600"}`}>{c}</button>)}</div>
@@ -105,7 +81,7 @@ export default function Store() {
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center"><p className="font-semibold">No apps found</p><p className="mt-1 text-sm text-slate-500">Try another search or category.</p></div>}
       <p className="mt-8 text-center text-xs text-slate-400">Downloads are hosted by upstream projects. Always review software before installing.</p>
     </section>
-    <footer className="border-t border-slate-200 bg-white"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-5 py-8 text-sm text-slate-500 md:flex-row"><span>© {new Date().getFullYear()} WoStore</span><span>Independent directory · Not affiliated with GitHub</span></div></footer>
+    <footer className="border-t border-slate-200 bg-white"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-5 py-8 text-sm text-slate-500 md:flex-row"><span>© {new Date().getFullYear()} WoStore</span><span>Independent software directory · Downloads come from publishers</span></div></footer>
     {selected && <div role="dialog" aria-modal="true" aria-label={`${selected.name} details`} onClick={()=>setSelected(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm md:items-center md:p-6">
       <div onClick={e=>e.stopPropagation()} className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl md:rounded-3xl md:p-8">
         <div className="flex items-start gap-4"><img src={selected.avatar} alt="" className="h-16 w-16 rounded-2xl bg-slate-100"/><div className="min-w-0 flex-1"><h2 className="text-2xl font-black">{selected.name}</h2><p className="mt-1 text-sm text-slate-500">{selected.repo}</p><div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-500"><span className="flex items-center gap-1"><Star size={13} className="text-amber-500"/> {fmt(selected.stars)} stars</span><span>{selected.license ?? "License not listed"}</span><span>{selected.latestVersion ?? "No release found"}</span></div></div><button onClick={()=>setSelected(null)} aria-label="Close" className="rounded-full p-2 hover:bg-slate-100"><X size={20}/></button></div>
