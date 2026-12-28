@@ -9,12 +9,19 @@ async function request(url) {
   if (!response.ok) throw new Error(`GitHub API ${response.status}: ${url}`);
   return response.json();
 }
+const isDownloadAsset = (name) => {
+  const n = name.toLowerCase();
+  // Keep actual release packages and portable archives; skip signatures, checksums and source bundles.
+  if (/(?:^|[._-])(source|source-code|checksums?|sha256|sha512|md5|signature|sig|asc|sbom|symbols?|debug|pdb)(?:[._-]|$)/i.test(n)) return false;
+  return /\\.(apk|exe|msi|msix|msixbundle|appx|appxbundle|dmg|pkg|appimage|deb|rpm|flatpak|flatpakref|snap|zip|7z|tar(?:\\.(?:gz|xz|bz2|zst))?|tgz|txz|tbz2)$/i.test(n);
+};
 const platformFor = (name) => {
   const n = name.toLowerCase();
   if (n.endsWith(".apk")) return "Android";
-  if (n.endsWith(".exe") || n.endsWith(".msi")) return "Windows";
-  if (n.endsWith(".dmg") || n.endsWith(".pkg")) return "macOS";
-  if (n.endsWith(".appimage") || n.endsWith(".deb") || n.endsWith(".rpm") || n.endsWith(".tar.gz")) return "Linux";
+  if (/windows|win32|win64|win-arm|win-arm64/.test(n) || /\\.(exe|msi|msix|msixbundle|appx|appxbundle)$/.test(n)) return "Windows";
+  if (/macos|mac-os|darwin|osx/.test(n) || /\\.(dmg|pkg)$/.test(n)) return "macOS";
+  if (/linux/.test(n) || /\\.(appimage|deb|rpm|flatpak|flatpakref|snap)$/.test(n)) return "Linux";
+  if (/\\.(zip|7z|tar(?:\\.(?:gz|xz|bz2|zst))?|tgz|txz|tbz2)$/.test(n)) return "Archive";
   return "Other";
 };
 function extractImages(markdown, owner, repo, branch) {
@@ -30,7 +37,7 @@ const apps = await Promise.all(entries.map(async entry => {
     ]);
     const readme = await fetch(`https://raw.githubusercontent.com/${entry.repo}/${repo.default_branch}/README.md`).then(r => r.ok ? r.text() : "").catch(() => "");
     const [owner, name] = entry.repo.split("/");
-    const assets = (release?.assets ?? []).filter(a => platformFor(a.name) !== "Other").map(a => ({
+    const assets = (release?.assets ?? []).filter(a => isDownloadAsset(a.name)).map(a => ({
       name: a.name, size: a.size, downloadUrl: a.browser_download_url, contentType: a.content_type, platform: platformFor(a.name)
     }));
     return {
